@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Water Filter Conveyor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="hud">
+      <div class="stat">
+        <div class="label">🪙 Coins</div>
+        <div class="value" id="coinsText">0</div>
+      </div>
+
+      <div class="stat wide">
+        <div class="label">💧 Water Quality</div>
+        <div class="value"><span id="waterText">20</span>%</div>
+        <div class="bar"><div class="fill" id="waterBar"></div></div>
+      </div>
+
+      <div class="stat wide">
+        <div class="label">❤️ Village Health</div>
+        <div class="value"><span id="healthText">70</span>%</div>
+        <div class="bar"><div class="fill" id="healthBar"></div></div>
+      </div>
+
+      <div class="stat">
+        <div class="label">🫙 Clean Cans</div>
+        <div class="value"><span id="cleanText">0</span>/5</div>
+      </div>
+
+      <button class="soundBtn" id="soundBtn" type="button" aria-label="Toggle sound">
+        <span id="soundIcon">🔈</span>
+      </button>
+    </header>
+
+    <main class="sceneWrap">
+      <div class="scene" id="scene">
+
+        <!-- Cozy sky -->
+        <div class="sky">
+          <div class="sun"></div>
+          <div class="cloud cloud1"></div>
+          <div class="cloud cloud2"></div>
+
+          <!-- Birds -->
+          <div class="bird b1"></div>
+          <div class="bird b2"></div>
+          <div class="bird b3"></div>
+        </div>
+
+        <div class="hills"></div>
+
+        <!-- Village -->
+        <div class="village">
+          <div class="hut">
+            <div class="roof"></div>
+            <div class="wall"></div>
+            <div class="door"></div>
+            <div class="window"></div>
+          </div>
+
+          <div class="villager v1">
+            <div class="vHead"></div><div class="vBody"></div>
+          </div>
+          <div class="villager v2">
+            <div class="vHead"></div><div class="vBody"></div>
+          </div>
+        </div>
+
+        <!-- Foliage -->
+        <div class="foliage">
+          <div class="tree t1"></div>
+          <div class="tree t2"></div>
+          <div class="tree t3"></div>
+
+          <div class="shrub s1"></div>
+          <div class="shrub s2"></div>
+          <div class="shrub s3"></div>
+
+          <div class="grass g1"></div>
+          <div class="grass g2"></div>
+          <div class="grass g3"></div>
+          <div class="grass g4"></div>
+        </div>
+
+        <!-- Fireflies -->
+        <div class="fireflies" aria-hidden="true">
+          <span class="fly f1"></span><span class="fly f2"></span><span class="fly f3"></span>
+          <span class="fly f4"></span><span class="fly f5"></span><span class="fly f6"></span>
+        </div>
+
+        <div class="ground"></div>
+
+        <!-- Person (main) -->
+        <div class="person neutral" id="person" aria-hidden="true">
+          <div class="head">
+            <div class="hair"></div>
+            <div class="face">
+              <div class="eyes">
+                <span class="eye"></span><span class="eye"></span>
+              </div>
+              <div class="mouth"></div>
+            </div>
+          </div>
+          <div class="body"></div>
+        </div>
+
+        <!-- Filter zone -->
+        <div class="filterZone" id="filterZone">
+          <button id="filterBtn" class="filterBtn" type="button" aria-label="Filter water">
+            <span class="filterIcon" aria-hidden="true"></span>
+            <span class="filterLabel">Filter</span>
+          </button>
+
+          <div class="filterModules" id="filterModules" aria-label="Installed upgrades"></div>
+        </div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+
+        <!-- Conveyor -->
+        <div class="belt" id="belt">
+          <div class="beltTrack"></div>
+
+          <!-- Jerry cans (moving) -->
+          <div class="can can1"><div class="jerry"><div class="jFill"></div><div class="ripple"></div></div></div>
+          <div class="can can2"><div class="jerry"><div class="jFill"></div><div class="ripple"></div></div></div>
+          <div class="can can3"><div class="jerry"><div class="jFill"></div><div class="ripple"></div></div></div>
+          <div class="can can4"><div class="jerry"><div class="jFill"></div><div class="ripple"></div></div></div>
+          <div class="can can5"><div class="jerry"><div class="jFill"></div><div class="ripple"></div></div></div>
+        </div>
+
+      </div>
+    </main>
+
+    <section class="panel">
+      <div class="goalLine" id="goalLine">
+        Goal: Get <b>5</b> clean jerry cans to win (clean = <b>80%+</b>)
+      </div>
+
+      <div id="message" class="message">
+        Click Filter to send ONE drop through your upgrades and into a jerry can.
+      </div>
+
+      <div class="actions">
+        <button id="upgradeBtn" class="secondary" type="button">
+          Upgrade Filter (Lvl <span id="lvlText">1</span>) — Cost <span id="costText">40</span>
+        </button>
+        <button id="resetBtn" class="ghost" type="button">Reset</button>
+      </div>
+
+      <div class="shop">
+        <div class="shopTitle">Upgrade Shop</div>
+        <div class="shopList" id="shopList"></div>
+        <div class="hint">
+          Tip: Hover the ⓘ icon to see what each upgrade does.
+        </div>
+      </div>
+    </section>
+
+    <!-- Win -->
+    <div class="overlay hidden" id="levelWin">
+      <div class="modal">
+        <div class="modalTitle">🎉 Level Complete</div>
+        <div class="modalText" id="winSummary">You filled 5 clean jerry cans. Nice work.</div>
+
+        <div class="modalActions">
+          <button id="nextLevelBtn" class="primary" type="button">➡️ Next Level</button>
+          <a class="secondaryLink" href="https://www.charitywater.org/" target="_blank" rel="noopener noreferrer">
+            Learn more / Donate
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lose -->
+    <div class="overlay hidden" id="gameOver">
+      <div class="modal">
+        <div class="modalTitle">💔 Game Over</div>
+        <div class="modalText">Village health dropped too low. Try again!</div>
+        <button id="playAgainBtn" class="primary" type="button">🔄 Play Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
